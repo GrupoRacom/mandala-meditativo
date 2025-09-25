@@ -1,0 +1,47 @@
+{
+  "name": "mandala-meditativo",
+  "version": "1.0.0",
+  "description": "Una experiencia de meditación visual-sonora inmersiva que combina arte generativo, música sintética y integración con YouTube",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "npx serve .",
+    "build": "echo 'No build process needed - static files'",
+    "test": "echo 'No tests specified'"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tu-usuario/mandala-meditativo.git"
+  },
+  "keywords": [
+    "meditation",
+    "mandala",
+    "p5js",
+    "generative-art",
+    "audio-visualization",
+    "web-audio",
+    "fractal",
+    "interactive-art",
+    "meditation-app",
+    "binaural-beats",
+    "youtube-integration"
+  ],
+  "author": "Tu Nombre <tu-email@ejemplo.com>",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/tu-usuario/mandala-meditativo/issues"
+  },
+  "homepage": "https://github.com/tu-usuario/mandala-meditativo#readme",
+  "dependencies": {},
+  "devDependencies": {},
+  "engines": {
+    "node": ">=12.0.0",
+    "npm": ">=6.0.0"
+  },
+  "browserslist": [
+    "Chrome >= 66",
+    "Firefox >= 60",
+    "Edge >= 79",
+    "Safari >= 14"
+  ]
+}

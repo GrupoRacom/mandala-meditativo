@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mandala Tree Experience</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/addons/p5.sound.min.js"></script>
+  <script src="meditation-music.js"></script>
+  <script src="youtube-audio.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <div class="controls">
+      <button onclick="saveImage()">📸 Capturar Momento</button>
+      <button onclick="startAudio()">🎤 Activar Audio</button>
+      <button onclick="toggleMusic()" id="musicBtn">🎵 Música</button>
+      <button onclick="testAudio()" id="testBtn">🔊 Test Audio</button>
+      <button onclick="toggleInstructions()" class="help-btn">❓</button>
+    </div>
+    <div class="music-controls" id="musicControls" style="display: none;">
+      <div class="music-section">
+        <h4>🎵 Música Sintética</h4>
+        <label for="volumeSlider">🔊 Volumen:</label>
+        <input type="range" id="volumeSlider" min="0" max="100" value="70">
+        <select id="musicSelect">
+          <option value="">Seleccionar música...</option>
+          <option value="meditation1">Meditación Profunda</option>
+          <option value="meditation2">Sonidos de la Naturaleza</option>
+          <option value="meditation3">Cuencos Tibetanos</option>
+          <option value="meditation4">Ambient Espacial</option>
+        </select>
+      </div>
+      
+      <div class="music-section">
+        <h4>🎬 YouTube Audio</h4>
+        <input type="text" id="youtubeUrl" placeholder="Pega aquí la URL de YouTube..." class="youtube-input">
+        <div class="youtube-controls">
+          <button onclick="loadYouTubeAudio()" class="youtube-btn">▶️ Cargar</button>
+          <button onclick="toggleYouTubeAudio()" id="youtubeToggle" class="youtube-btn" disabled>⏸️</button>
+          <button onclick="stopYouTubeAudio()" class="youtube-btn">⏹️</button>
+        </div>
+        <div id="youtubeStatus" class="youtube-status">
+          💡 Pega una URL de YouTube para comenzar
+        </div>
+      </div>
+      
+      <div id="audioStatus" style="color: #4ecdc4; font-size: 12px; margin-top: 5px;">
+        ✅ Estado: Listo
+      </div>
+    </div>
+    <p id="meditationText">Respira profundo</p>
+    <div class="instructions" id="instructions">
+      <p><strong>🎮 Controles:</strong></p>
+      <p>🖱️ Mouse: Controla los efectos visuales</p>
+      <p>L: Colores cálidos | D: Colores fríos | S: Guardar | A: Audio</p>
+      <p>🎵 Música: 4 tipos sintéticos + YouTube</p>
+      <p><strong>🎬 YouTube:</strong></p>
+      <p>• Pega URL de YouTube o YouTube Music</p>
+      <p>• Funciona con videos musicales y podcasts</p>
+      <p>• Los visuales reaccionan al audio</p>
+      <p><strong>💡 Tips:</strong></p>
+      <p>• Usa auriculares para mejor experiencia</p>
+      <p>• Combina movimiento del mouse con música</p>
+      <p>• Cada fuente de audio crea efectos únicos</p>
+    </div>
+    
+    <!-- Audio elementos ocultos -->
+    <audio id="backgroundMusic" loop preload="none">
+      <source src="" type="audio/mpeg">
+      Tu navegador no soporta audio.
+    </audio>
+  </main>
+  <script>
+    let musicPlaying = false;
+    let currentMusic = null;
+    
+    // Variables para YouTube
+    let youtubeAudioActive = false;
+    let youtubeVideoLoaded = false;
+    
+    // URLs de música de meditación (usando APIs gratuitas)
+    const musicTracks = {
+      'meditation1': 'https://www.soundjay.com/misc/sounds/meditation-bell-01.mp3',
+      'meditation2': 'https://www.soundjay.com/nature/sounds/rain-01.mp3', 
+      'meditation3': 'https://www.soundjay.com/misc/sounds/singing-bowl-01.mp3',
+      'meditation4': 'https://www.soundjay.com/ambient/sounds/ambient-01.mp3'
+    };
+    
+    function saveImage() {
+      saveCanvas('mandala_tree', 'png');
+    }
+    
+    function startAudio() {
+      if (typeof window.startAudio === 'function') {
+        window.startAudio();
+      }
+    }
+    
+    function toggleInstructions() {
+      const instructions = document.getElementById('instructions');
+      instructions.classList.toggle('show');
+    }
+    
+    function toggleMusic() {
+      const musicControls = document.getElementById('musicControls');
+      const musicBtn = document.getElementById('musicBtn');
+      
+      if (musicControls.style.display === 'none') {
+        musicControls.style.display = 'flex';
+        musicBtn.innerHTML = '🎵 Ocultar Controles';
+      } else {
+        musicControls.style.display = 'none';
+        if (musicPlaying) {
+          musicBtn.innerHTML = '🎵 Música (Activa)';
+        } else {
+          musicBtn.innerHTML = '🎵 Música';
+        }
+      }
+    }
+    
+    function updateAudioStatus(message) {
+      const statusElement = document.getElementById('audioStatus');
+      if (statusElement) {
+        let emoji = '⚪';
+        switch(message) {
+          case 'Iniciando...': emoji = '🔄'; break;
+          case 'Reproduciendo': emoji = '🎵'; break;
+          case 'Detenido': emoji = '⏹️'; break;
+          case 'Probando...': emoji = '🔊'; break;
+          case 'Listo': emoji = '✅'; break;
+          default: if (message.includes('Error')) emoji = '❌'; break;
+        }
+        statusElement.innerHTML = `${emoji} Estado: ${message}`;
+        console.log(`Audio Status: ${message}`);
+      }
+    }
+    
+    async function playMusic(trackKey) {
+      console.log(`Attempting to play music: ${trackKey}`);
+      updateAudioStatus('Iniciando...');
+      stopMusic(); // Detener cualquier música anterior
+      
+      if (trackKey && window.meditationGenerator) {
+        try {
+          window.meditationGenerator.start();
+          
+          let success = false;
+          switch(trackKey) {
+            case 'meditation1':
+              success = await window.meditationGenerator.playMeditation1();
+              break;
+            case 'meditation2':
+              success = await window.meditationGenerator.playMeditation2();
+              break;
+            case 'meditation3':
+              success = await window.meditationGenerator.playMeditation3();
+              break;
+            case 'meditation4':
+              success = await window.meditationGenerator.playMeditation4();
+              break;
+            default:
+              console.log('Unknown track key:', trackKey);
+              updateAudioStatus('Error: Pista desconocida');
+              return;
+          }
+          
+          if (success) {
+            // Ajustar volumen inicial
+            const volumeSlider = document.getElementById('volumeSlider');
+            window.meditationGenerator.setVolume(volumeSlider.value / 100 * 0.5);
+            
+            currentMusic = trackKey;
+            musicPlaying = true;
+            updateAudioStatus('Reproduciendo');
+            
+            // Agregar indicador visual de música activa
+            const meditationText = document.getElementById('meditationText');
+            meditationText.classList.add('music-active');
+            
+            // Actualizar botón si está oculto
+            const musicControls = document.getElementById('musicControls');
+            const musicBtn = document.getElementById('musicBtn');
+            if (musicControls.style.display === 'none') {
+              musicBtn.innerHTML = '🎵 Música (Activa)';
+            }
+            
+            console.log(`Music ${trackKey} started successfully`);
+          } else {
+            updateAudioStatus('Error: No se pudo iniciar');
+            console.error(`Failed to start music: ${trackKey}`);
+          }
+          
+        } catch(error) {
+          updateAudioStatus('Error: Excepción');
+          console.error('Error playing synthetic music:', error);
+        }
+      } else {
+        updateAudioStatus('Error: Generador no disponible');
+      }
+    }
+    
+    async function testAudio() {
+      console.log('Testing audio...');
+      updateAudioStatus('Probando...');
+      
+      if (window.meditationGenerator) {
+        const result = await window.meditationGenerator.testAudio();
+        if (result) {
+          updateAudioStatus('Test OK - ¿Escuchaste el tono?');
+          setTimeout(() => updateAudioStatus('Listo'), 3000);
+        } else {
+          updateAudioStatus('Test FALLÓ - Ver consola');
+        }
+      } else {
+        updateAudioStatus('Error: Generador no disponible');
+      }
+    }
+    
+    function stopMusic() {
+      console.log('Stopping music...');
+      updateAudioStatus('Detenido');
+      
+      if (window.meditationGenerator) {
+        window.meditationGenerator.stopAll();
+      }
+      
+      const audio = document.getElementById('backgroundMusic');
+      audio.pause();
+      audio.currentTime = 0;
+      musicPlaying = false;
+      
+      // Remover indicador visual de música
+      const meditationText = document.getElementById('meditationText');
+      meditationText.classList.remove('music-active');
+      
+      // Actualizar botón
+      const musicControls = document.getElementById('musicControls');
+      const musicBtn = document.getElementById('musicBtn');
+      if (musicControls.style.display === 'none') {
+        musicBtn.innerHTML = '🎵 Música';
+      }
+      
+      if (oscillator) {
+        try {
+          oscillator.stop();
+        } catch(e) {
+          // Already stopped
+        }
+        oscillator = null;
+      }
+    }
+    
+    // Generador de música sintética como fallback
+    let oscillator = null;
+    let audioContext = null;
+    
+    function startGeneratedMusic(type) {
+      try {
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        oscillator = audioContext.createOscillator();
+        const gainNode = audioContext.createGain();
+        
+        // Configurar diferentes tipos de sonidos
+        switch(type) {
+          case 'meditation1':
+            oscillator.frequency.setValueAtTime(220, audioContext.currentTime); // A3
+            oscillator.type = 'sine';
+            break;
+          case 'meditation2':
+            oscillator.frequency.setValueAtTime(174, audioContext.currentTime); // Frecuencia relajante
+            oscillator.type = 'triangle';
+            break;
+          case 'meditation3':
+            oscillator.frequency.setValueAtTime(528, audioContext.currentTime); // Frecuencia de sanación
+            oscillator.type = 'sine';
+            break;
+          case 'meditation4':
+            oscillator.frequency.setValueAtTime(396, audioContext.currentTime); // Frecuencia de liberación
+            oscillator.type = 'sawtooth';
+            break;
+        }
+        
+        gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+        oscillator.connect(gainNode);
+        gainNode.connect(audioContext.destination);
+        oscillator.start();
+        
+        // Crear modulación suave
+        const lfo = audioContext.createOscillator();
+        const lfoGain = audioContext.createGain();
+        lfo.frequency.setValueAtTime(0.1, audioContext.currentTime);
+        lfoGain.gain.setValueAtTime(10, audioContext.currentTime);
+        lfo.connect(lfoGain);
+        lfoGain.connect(oscillator.frequency);
+        lfo.start();
+        
+      } catch(e) {
+        console.log('Audio generation not supported:', e);
+      }
+    }
+    
+    // Event listeners
+    document.addEventListener('DOMContentLoaded', function() {
+      const musicSelect = document.getElementById('musicSelect');
+      const volumeSlider = document.getElementById('volumeSlider');
+      
+      musicSelect.addEventListener('change', async function() {
+        if (this.value) {
+          await playMusic(this.value);
+        } else {
+          stopMusic();
+        }
+      });
+      
+      volumeSlider.addEventListener('input', function() {
+        const audio = document.getElementById('backgroundMusic');
+        const newVolume = this.value / 100;
+        audio.volume = newVolume;
+        
+        // Ajustar volumen del generador sintético con más ganancia
+        if (window.meditationGenerator && musicPlaying) {
+          window.meditationGenerator.setVolume(newVolume * 0.5); // Aumentamos de 0.3 a 0.5
+          console.log(`Volume adjusted to: ${newVolume * 0.5}`);
+        }
+        
+        // Ajustar volumen de YouTube si está activo
+        if (window.youTubePlayer && youtubeAudioActive) {
+          window.youTubePlayer.setVolume(newVolume);
+        }
+      });
+    });
+    
+    // Funciones de YouTube
+    async function loadYouTubeAudio() {
+      const urlInput = document.getElementById('youtubeUrl');
+      const url = urlInput.value.trim();
+      
+      if (!url) {
+        updateYouTubeStatus('❌ Por favor ingresa una URL');
+        return;
+      }
+      
+      try {
+        updateYouTubeStatus('🔄 Cargando video...');
+        
+        const videoId = window.youTubePlayer.extractVideoId(url);
+        if (!videoId) {
+          throw new Error('URL inválida');
+        }
+        
+        await window.youTubePlayer.loadVideo(url);
+        
+        youtubeVideoLoaded = true;
+        document.getElementById('youtubeToggle').disabled = false;
+        updateYouTubeStatus('✅ Video cargado - Listo para reproducir');
+        
+        // Detener música sintética si está activa
+        if (musicPlaying) {
+          stopMusic();
+          const musicSelect = document.getElementById('musicSelect');
+          musicSelect.value = '';
+        }
+        
+      } catch (error) {
+        console.error('Error loading YouTube video:', error);
+        updateYouTubeStatus('❌ Error: ' + error.message);
+      }
+    }
+    
+    function toggleYouTubeAudio() {
+      if (!youtubeVideoLoaded) return;
+      
+      if (youtubeAudioActive) {
+        window.youTubePlayer.pause();
+        youtubeAudioActive = false;
+        document.getElementById('youtubeToggle').textContent = '▶️';
+        updateYouTubeStatus('⏸️ Pausado');
+        
+        // Remover indicador visual
+        const meditationText = document.getElementById('meditationText');
+        meditationText.classList.remove('music-active');
+        
+      } else {
+        window.youTubePlayer.play();
+        youtubeAudioActive = true;
+        document.getElementById('youtubeToggle').textContent = '⏸️';
+        updateYouTubeStatus('🎵 Reproduciendo desde YouTube');
+        
+        // Agregar indicador visual
+        const meditationText = document.getElementById('meditationText');
+        meditationText.classList.add('music-active');
+        
+        // Ajustar volumen
+        const volumeSlider = document.getElementById('volumeSlider');
+        window.youTubePlayer.setVolume(volumeSlider.value / 100);
+      }
+    }
+    
+    function stopYouTubeAudio() {
+      window.youTubePlayer.stop();
+      youtubeAudioActive = false;
+      document.getElementById('youtubeToggle').textContent = '▶️';
+      updateYouTubeStatus('⏹️ Detenido');
+      
+      // Remover indicador visual
+      const meditationText = document.getElementById('meditationText');
+      meditationText.classList.remove('music-active');
+    }
+    
+    function updateYouTubeStatus(message) {
+      const statusElement = document.getElementById('youtubeStatus');
+      if (statusElement) {
+        statusElement.textContent = message;
+        console.log(`YouTube Status: ${message}`);
+      }
+    }
+  </script>
+  <script src="sketch_fixed.js"></script>
+</body>
+</html>

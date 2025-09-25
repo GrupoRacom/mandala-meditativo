@@ -1,0 +1,107 @@
+name: Bug Report
+description: Reportar un problema o error en el Mandala Meditativo
+title: "[BUG] "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por reportar un bug. Por favor llena la información solicitada para ayudarnos a solucionarlo.
+
+  - type: textarea
+    id: bug-description
+    attributes:
+      label: Descripción del Bug
+      description: Una descripción clara y concisa del bug
+      placeholder: El mandala no se renderiza correctamente cuando...
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce-steps
+    attributes:
+      label: Pasos para Reproducir
+      description: Pasos para reproducir el comportamiento
+      placeholder: |
+        1. Ir a la página...
+        2. Hacer clic en...
+        3. El error aparece...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-behavior
+    attributes:
+      label: Comportamiento Esperado
+      description: Lo que esperabas que pasara
+      placeholder: El mandala debería...
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual-behavior
+    attributes:
+      label: Comportamiento Actual
+      description: Lo que realmente está pasando
+      placeholder: En cambio, el mandala...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: browsers
+    attributes:
+      label: Navegador
+      description: ¿En qué navegador occurs el problema?
+      options:
+        - Chrome
+        - Firefox
+        - Safari
+        - Edge
+        - Opera
+        - Otro
+    validations:
+      required: true
+
+  - type: input
+    id: browser-version
+    attributes:
+      label: Versión del Navegador
+      description: ¿Qué versión del navegador estás usando?
+      placeholder: ej. Chrome 91.0.4472.124
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Sistema Operativo
+      description: ¿En qué sistema operativo está ocurriendo?
+      options:
+        - Windows
+        - macOS
+        - Linux
+        - iOS
+        - Android
+        - Otro
+    validations:
+      required: true
+
+  - type: textarea
+    id: console-errors
+    attributes:
+      label: Errores de Consola
+      description: Si hay errores en la consola del navegador, por favor cópialos aquí
+      placeholder: Console errors here...
+      render: shell
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Si es relevante, agrega screenshots para ayudar a explicar el problema
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: Contexto Adicional
+      description: Agrega cualquier contexto adicional sobre el problema aquí

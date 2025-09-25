@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 🚀 GitHub Discussions
+    url: https://github.com/tu-usuario/mandala-meditativo/discussions
+    about: Para discusiones generales, ideas y preguntas abiertas
+  - name: 📖 Documentación
+    url: https://github.com/tu-usuario/mandala-meditativo/tree/main/docs
+    about: Revisa la documentación completa del proyecto

@@ -1,0 +1,90 @@
+name: Feature Request
+description: Sugerir una nueva característica para el Mandala Meditativo
+title: "[FEATURE] "
+labels: ["enhancement", "needs-discussion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ¡Gracias por sugerir una mejora! Nos encanta escuchar ideas de la comunidad.
+
+  - type: textarea
+    id: feature-description
+    attributes:
+      label: Descripción de la Feature
+      description: Una descripción clara y concisa de lo que quieres que se agregue
+      placeholder: Me gustaría que el mandala pudiera...
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem-solving
+    attributes:
+      label: ¿Qué problema resuelve?
+      description: ¿Está relacionado con un problema? Por favor describe.
+      placeholder: Es frustrante cuando...
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed-solution
+    attributes:
+      label: Solución Propuesta
+      description: Describe la solución que te gustaría
+      placeholder: Una posible solución sería...
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativas Consideradas
+      description: Describe cualquier solución alternativa que hayas considerado
+      placeholder: También consideré...
+
+  - type: dropdown
+    id: feature-category
+    attributes:
+      label: Categoría de Feature
+      description: ¿A qué área del proyecto pertenece esta feature?
+      options:
+        - Audio/Música
+        - Visualización/Gráficos
+        - Interfaz de Usuario
+        - Integración Externa (YouTube, etc.)
+        - Rendimiento
+        - Accesibilidad
+        - Documentación
+        - Otro
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Prioridad
+      description: ¿Qué tan importante consideras esta feature?
+      options:
+        - Baja - Sería bueno tenerla
+        - Media - Mejoraría significativamente la experiencia
+        - Alta - Es crítica para mi uso del proyecto
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: implementation-willingness
+    attributes:
+      label: ¿Estarías dispuesto/a a ayudar con la implementación?
+      options:
+        - label: Puedo ayudar con el diseño/planificación
+        - label: Puedo ayudar con el código
+        - label: Puedo ayudar con testing
+        - label: Puedo ayudar con documentación
+        - label: Prefiero solo sugerir la idea
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: Contexto Adicional
+      description: Agrega cualquier otro contexto, screenshots, ejemplos, etc.
+      placeholder: Por ejemplo, he visto esta característica implementada en...

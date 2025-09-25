@@ -1,0 +1,55 @@
+name: Question
+description: Hacer una pregunta sobre el Mandala Meditativo
+title: "[QUESTION] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ¿Tienes una pregunta sobre cómo usar o entender el Mandala Meditativo? ¡Estamos aquí para ayudar!
+
+  - type: textarea
+    id: question
+    attributes:
+      label: Tu Pregunta
+      description: Describe tu pregunta de manera clara y detallada
+      placeholder: Me gustaría saber cómo...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: question-category
+    attributes:
+      label: Categoría
+      description: ¿Sobre qué área es tu pregunta?
+      options:
+        - Uso básico - Cómo usar la aplicación
+        - Audio - Problemas con música o sonido
+        - Integración YouTube - Problemas conectando audio externo
+        - Tecnología - Preguntas sobre el código
+        - Contribución - Cómo contribuir al proyecto
+        - Instalación - Problemas configurando el proyecto
+        - Otro
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Contexto
+      description: Proporciona cualquier contexto adicional que pueda ayudar
+      placeholder: Estoy tratando de... pero...
+
+  - type: textarea
+    id: attempted-solutions
+    attributes:
+      label: ¿Qué has intentado?
+      description: Describe cualquier cosa que ya hayas intentado
+      placeholder: He intentado... pero no funcionó porque...
+
+  - type: input
+    id: browser-info
+    attributes:
+      label: Información del Navegador (si es relevante)
+      description: Navegador y versión si tu pregunta está relacionada con problemas técnicos
+      placeholder: ej. Chrome 91.0.4472.124 en Windows 10
