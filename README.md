@@ -9,6 +9,7 @@ Una experiencia de meditación visual-sonora inmersiva que combina arte generati
 ## ✨ Características
 
 ### 🎨 **Visualización Interactiva**
+
 - **Mandala dinámico** con patrones fractales complejos
 - **Árbol de la vida** generativo con ramificaciones recursivas
 - **Sistema de partículas** animadas que simulan hojas/energía
@@ -16,6 +17,7 @@ Una experiencia de meditación visual-sonora inmersiva que combina arte generati
 - **Modo HSB** para transiciones de color suaves
 
 ### 🎵 **Audio Integrado**
+
 - **4 tipos de música sintética** de meditación:
   - 🧘 Meditación Profunda (tonos binaurales)
   - 🌿 Sonidos de la Naturaleza (ruido rosa + frecuencias de sanación)
@@ -26,6 +28,7 @@ Una experiencia de meditación visual-sonora inmersiva que combina arte generati
 - **Control de volumen** inteligente
 
 ### 🎮 **Controles Intuitivos**
+
 - **Mouse**: Controla efectos visuales del mandala
 - **L/D**: Cambiar entre esquemas de colores cálidos/fríos
 - **S**: Capturar y guardar imagen
@@ -33,6 +36,7 @@ Una experiencia de meditación visual-sonora inmersiva que combina arte generati
 - **Botones**: Interfaz visual para todas las funciones
 
 ### 🧘‍♀️ **Experiencia Meditativa**
+
 - **Frases de meditación** rotativas automáticas
 - **Indicadores visuales** de música activa
 - **Interfaz minimalista** para no distraer
@@ -47,11 +51,13 @@ Puedes probar el mandala directamente desde tu navegador:
 ## 🛠️ Instalación y Uso
 
 ### **Opción 1: Uso Directo (Recomendado)**
+
 1. Descarga o clona el repositorio
 2. Abre `index.html` en tu navegador moderno
 3. ¡Disfruta de tu experiencia meditativa!
 
 ### **Opción 2: Servidor Local**
+
 ```bash
 # Clonar el repositorio
 git clone https://github.com/tu-usuario/mandala-meditativo.git
@@ -70,12 +76,14 @@ npx serve .
 ## 📱 Compatibilidad
 
 ### ✅ **Totalmente Compatible**
+
 - Chrome 66+
 - Firefox 60+
 - Edge 79+
 - Safari 14+
 
 ### ⚠️ **Funcionalidad Limitada**
+
 - Safari versiones anteriores
 - Navegadores móviles antiguos
 - Internet Explorer (no soportado)
@@ -83,18 +91,21 @@ npx serve .
 ## 🎯 Cómo Usar
 
 ### **🎵 Música Sintética**
+
 1. Haz clic en "🎵 Música"
 2. Selecciona un tipo de meditación
 3. Ajusta el volumen
 4. Observa cómo los visuales reaccionan
 
 ### **🎬 YouTube Integration**
+
 1. Ve a YouTube/YouTube Music
 2. Copia la URL de tu canción favorita
 3. Pégala en el campo "YouTube Audio"
 4. Haz clic en "▶️ Cargar" y después en play
 
 ### **🎨 Controles Visuales**
+
 - **Mueve el mouse** para controlar el mandala
 - **Presiona L** para colores cálidos
 - **Presiona D** para colores fríos
@@ -127,17 +138,19 @@ mandala-meditativo/
 ## 🎨 Personalización
 
 ### **Colores del Mandala**
+
 ```javascript
 // En sketch_fixed.js, línea ~35
 mandalaBaseColors = [
   color(270, 60, 50, 80), // Púrpura
   color(200, 50, 40, 70), // Teal
-  color(30, 70, 60, 90),  // Dorado
-  color(150, 60, 50, 75)  // Verde
+  color(30, 70, 60, 90), // Dorado
+  color(150, 60, 50, 75), // Verde
 ];
 ```
 
 ### **Frases de Meditación**
+
 ```javascript
 // En sketch_fixed.js, línea ~12
 meditationPhrases = [
@@ -148,6 +161,7 @@ meditationPhrases = [
 ```
 
 ### **Configuración de Audio**
+
 ```javascript
 // En meditation-music.js
 // Ajustar frecuencias de los osciladores
@@ -166,6 +180,7 @@ const volume = 0.15; // Ajustar volumen
 5. **Abre** un Pull Request
 
 ### **Ideas para Contribuir**
+
 - 🎵 Nuevos tipos de música sintética
 - 🎨 Patrones de mandala adicionales
 - 🌐 Mejoras en integración con plataformas de audio
@@ -206,4 +221,4 @@ Este proyecto está licenciado bajo la Licencia MIT - mira el archivo [LICENSE](
 
 ### 🌟 **¡Disfruta tu experiencia meditativa!**
 
-*Hecho con 💝 para la comunidad de meditación y arte digital*
+_Hecho con 💝 para la comunidad de meditación y arte digital_

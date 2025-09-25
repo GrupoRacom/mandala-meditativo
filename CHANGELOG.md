@@ -10,6 +10,7 @@ y este proyecto sigue [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 ### 🎉 Primera Versión - Lanzamiento Inicial
 
 #### ✨ Agregado
+
 - **Mandala interactivo** con patrones fractales dinámicos
 - **Árbol de la vida generativo** con ramificaciones recursivas
 - **Sistema de partículas** animadas para efectos hipnóticos
@@ -31,6 +32,7 @@ y este proyecto sigue [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - **Indicadores visuales** de estado de música activa
 
 #### 🛠️ Técnico
+
 - Framework **p5.js** para renderizado de gráficos
 - **Web Audio API** para síntesis de audio en tiempo real
 - **HTML5 Canvas** para efectos visuales avanzados
@@ -39,6 +41,7 @@ y este proyecto sigue [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - **Responsive design** para múltiples dispositivos
 
 #### 📚 Documentación
+
 - README completo con instrucciones detalladas
 - Guía de resolución de problemas de audio
 - Documentación de integración con YouTube
@@ -47,6 +50,7 @@ y este proyecto sigue [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - Configuración de GitHub Pages
 
 #### 🔧 Compatibilidad
+
 - **Chrome** 66+
 - **Firefox** 60+
 - **Edge** 79+
@@ -54,6 +58,7 @@ y este proyecto sigue [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - Soporte para dispositivos móviles modernos
 
 #### 📦 Estructura del Proyecto
+
 ```
 mandala-meditativo/
 ├── index.html              # Página principal
@@ -75,6 +80,7 @@ mandala-meditativo/
 ### 🚀 Próximas Versiones Planeadas
 
 #### [1.1.0] - Mejoras de Experiencia
+
 - [ ] Modo de pantalla completa
 - [ ] Más patrones de mandala
 - [ ] Configuración de colores personalizable
@@ -82,6 +88,7 @@ mandala-meditativo/
 - [ ] Sonidos de la naturaleza grabados
 
 #### [1.2.0] - Funcionalidades Avanzadas
+
 - [ ] Progressive Web App (PWA)
 - [ ] Modo offline
 - [ ] Guardado de configuraciones
@@ -89,6 +96,7 @@ mandala-meditativo/
 - [ ] Efectos 3D con WebGL
 
 #### [2.0.0] - Expansión Major
+
 - [ ] Múltiples temas visuales
 - [ ] Sesiones guiadas de meditación
 - [ ] Comunidad y compartición
@@ -98,11 +106,13 @@ mandala-meditativo/
 ---
 
 **Formato de Versiones:**
+
 - **Major** (X.0.0): Cambios grandes, posibles breaking changes
 - **Minor** (x.Y.0): Nuevas características, compatible hacia atrás
 - **Patch** (x.y.Z): Bug fixes y mejoras menores
 
 **Tipos de Cambios:**
+
 - `✨ Agregado` para nuevas características
 - `🔄 Cambiado` para cambios en funcionalidad existente
 - `❌ Removido` para características removidas

@@ -35,11 +35,12 @@ git push -u origin main
 ### **3. Acceso Público**
 
 Una vez configurado, tu mandala estará disponible en:
+
 ```
 https://TU-USUARIO.github.io/mandala-meditativo/
 ```
 
-*Nota: Puede tomar unos minutos en estar activo*
+_Nota: Puede tomar unos minutos en estar activo_
 
 ## ⚙️ Configuración Adicional
 
@@ -48,6 +49,7 @@ https://TU-USUARIO.github.io/mandala-meditativo/
 Si tienes un dominio propio:
 
 1. Crea un archivo `CNAME` en la raíz:
+
 ```
 tudominio.com
 ```
@@ -59,74 +61,95 @@ tudominio.com
 ### **Optimizaciones para GitHub Pages**
 
 #### **Meta Tags para Compartir**
+
 Agrega en el `<head>` de `index.html`:
 
 ```html
 <!-- Open Graph para redes sociales -->
-<meta property="og:title" content="Mandala Meditativo Interactivo">
-<meta property="og:description" content="Experiencia de meditación visual-sonora inmersiva">
-<meta property="og:image" content="https://tu-usuario.github.io/mandala-meditativo/preview.png">
-<meta property="og:url" content="https://tu-usuario.github.io/mandala-meditativo/">
+<meta property="og:title" content="Mandala Meditativo Interactivo" />
+<meta
+  property="og:description"
+  content="Experiencia de meditación visual-sonora inmersiva"
+/>
+<meta
+  property="og:image"
+  content="https://tu-usuario.github.io/mandala-meditativo/preview.png"
+/>
+<meta
+  property="og:url"
+  content="https://tu-usuario.github.io/mandala-meditativo/"
+/>
 
 <!-- Twitter Cards -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Mandala Meditativo">
-<meta name="twitter:description" content="Arte generativo con música sintética">
-<meta name="twitter:image" content="https://tu-usuario.github.io/mandala-meditativo/preview.png">
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Mandala Meditativo" />
+<meta
+  name="twitter:description"
+  content="Arte generativo con música sintética"
+/>
+<meta
+  name="twitter:image"
+  content="https://tu-usuario.github.io/mandala-meditativo/preview.png"
+/>
 ```
 
 #### **Service Worker para Offline (Opcional)**
 
 Crear `sw.js` en la raíz:
+
 ```javascript
-const CACHE_NAME = 'mandala-meditativo-v1';
+const CACHE_NAME = "mandala-meditativo-v1";
 const urlsToCache = [
-  '/',
-  '/index.html',
-  '/style.css',
-  '/sketch_fixed.js',
-  '/meditation-music.js',
-  '/youtube-audio.js',
-  'https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js',
-  'https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/addons/p5.sound.min.js'
+  "/",
+  "/index.html",
+  "/style.css",
+  "/sketch_fixed.js",
+  "/meditation-music.js",
+  "/youtube-audio.js",
+  "https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js",
+  "https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/addons/p5.sound.min.js",
 ];
 
 // Instalar Service Worker
-self.addEventListener('install', event => {
+self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(urlsToCache))
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(urlsToCache))
   );
 });
 
 // Servir desde cache
-self.addEventListener('fetch', event => {
+self.addEventListener("fetch", (event) => {
   event.respondWith(
-    caches.match(event.request)
-      .then(response => response || fetch(event.request))
+    caches
+      .match(event.request)
+      .then((response) => response || fetch(event.request))
   );
 });
 ```
 
 Y registrarlo en `index.html`:
+
 ```javascript
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/sw.js');
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/sw.js");
 }
 ```
 
 ## 🔧 Troubleshooting
 
 ### **Problema: Página no carga**
+
 - Verifica que `index.html` esté en la raíz
 - Asegúrate de que la rama y carpeta estén correctas
 - Revisa el build log en Actions
 
 ### **Problema: Audio no funciona en GitHub Pages**
+
 - GitHub Pages usa HTTPS, asegúrate de que todos los recursos sean HTTPS
 - Los navegadores requieren interacción del usuario para audio
 
 ### **Problema: YouTube no funciona**
+
 - Las limitaciones de CORS afectan igual en GitHub Pages
 - La funcionalidad de simulación debería funcionar normalmente
 
@@ -135,47 +158,70 @@ if ('serviceWorker' in navigator) {
 Para rastrear el uso de tu mandala:
 
 ### **Google Analytics 4**
+
 ```html
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
+<script
+  async
+  src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"
+></script>
 <script>
   window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'GA_MEASUREMENT_ID');
+  function gtag() {
+    dataLayer.push(arguments);
+  }
+  gtag("js", new Date());
+  gtag("config", "GA_MEASUREMENT_ID");
 </script>
 ```
 
 ### **Simple Analytics (Privacy-friendly)**
+
 ```html
-<script async defer src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
+<script
+  async
+  defer
+  src="https://scripts.simpleanalyticscdn.com/latest.js"
+></script>
 ```
 
 ## 🚀 Mejoras de Rendimiento
 
 ### **Minificación de CSS**
+
 Considera minificar `style.css` para producción:
+
 ```bash
 # Con npm
 npx cleancss -o style.min.css style.css
 ```
 
 ### **Lazy Loading**
+
 Para recursos pesados (si los agregas en el futuro):
+
 ```html
-<img src="imagen.jpg" loading="lazy" alt="descripción">
+<img src="imagen.jpg" loading="lazy" alt="descripción" />
 ```
 
 ### **Preload de Recursos Críticos**
+
 En el `<head>`:
+
 ```html
-<link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js" as="script">
+<link
+  rel="preload"
+  href="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js"
+  as="script"
+/>
 ```
 
 ## 📈 SEO Básico
 
 ### **Sitemap.xml**
+
 Crea `sitemap.xml`:
+
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -188,6 +234,7 @@ Crea `sitemap.xml`:
 ```
 
 ### **robots.txt**
+
 ```
 User-agent: *
 Allow: /
